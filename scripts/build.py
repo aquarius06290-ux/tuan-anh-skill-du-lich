@@ -279,6 +279,67 @@ def main():
         if k.get("fade_out", True):
             tl.append(f'tl.to("#kh{j} .kx",{{opacity:0,duration:0.5,ease:"sine.in"}},{round(at + dur - 0.5, 3)});')
 
+    # ---- chữ nghệ thuật (phim "Nhà Mình"): A viết tay + chữ in, B tạp chí Didot, C chữ khổng lồ sau núi ----
+    def spread(txt, fs, k=0.28):
+        return "".join(f'<span class="ac" data-o="{round((i - (len(txt) - 1) / 2) * k * fs, 1)}">{esc(ch) if ch != " " else "&nbsp;"}</span>' for i, ch in enumerate(txt))
+    for j, k in enumerate(edl.get("chu_a", [])):   # A: dòng viết tay vắt lên chữ in lớn
+        at, dur, eid = k["at"], k.get("dur", 5), f"ca{j}"
+        fs = int(min(k.get("size", 170), W * 0.8 / (len(k["text"]) * 0.75)))
+        left = k.get("x", 0); width = k.get("w", W)
+        body.append(f'<div class="clip ca" id="{eid}" data-start="{at}" data-duration="{dur}" data-track-index="2" style="top:{k.get("y", 9)}%;left:{left}px;width:{width}px">'
+                    f'<div class="cascrim ax"></div>'
+                    f'<div class="casc ax" style="font-size:{int(fs*0.72)}px;margin-left:{-int(fs*k.get("lech", 1.6))}px">{esc(k["script"])}</div>'
+                    f'<div class="cam ax" style="font-size:{fs}px">{spread(k["text"], fs)}</div>'
+                    f'<div class="caln ax" style="width:{int(fs*3.2)}px"></div>'
+                    + (f'<div class="casub ax" style="font-size:{int(min(fs*0.16, 30))}px">{esc(k["sub"].upper())}</div>' if k.get("sub") else "") + '</div>')
+        tl.append(f'tl.fromTo("#{eid} .cascrim",{{opacity:0}},{{opacity:1,duration:0.7}},{at});')
+        tl.append(f'tl.fromTo("#{eid} .casc",{{clipPath:"inset(-20% 100% -40% -5%)",opacity:1}},{{clipPath:"inset(-20% -5% -40% -5%)",duration:1.0,ease:"power1.inOut"}},{at});')
+        tl.append(f'tl.fromTo("#{eid} .ac",{{opacity:0,y:{int(fs*0.25)},x:(i,t)=>parseFloat(t.dataset.o)}},{{opacity:1,y:0,x:0,duration:1.1,ease:"power3.out",stagger:0.03}},{round(at + 0.35, 3)});')
+        tl.append(f'tl.fromTo("#{eid} .caln",{{scaleX:0}},{{scaleX:1,duration:0.9,ease:"power2.inOut"}},{round(at + 0.8, 3)});')
+        if k.get("sub"):
+            tl.append(f'tl.fromTo("#{eid} .casub",{{opacity:0,y:8}},{{opacity:1,y:0,duration:0.7}},{round(at + 1.1, 3)});')
+        tl.append(f'tl.to("#{eid} .ax",{{opacity:0,y:-10,duration:0.45,ease:"sine.in"}},{round(at + dur - 0.45, 3)});')
+
+    for j, k in enumerate(edl.get("chu_b", [])):   # B: tiêu đề kiểu bìa tạp chí
+        at, dur, eid = k["at"], k.get("dur", 6), f"cb{j}"
+        body.append(f'<div class="clip cb" id="{eid}" data-start="{at}" data-duration="{dur}" data-track-index="2" style="top:{k.get("y", 10)}%">'
+                    f'<div class="cbvig bx"></div><div class="cbdate bx">{esc(k.get("date", ""))}</div>'
+                    f'<div class="cbm bx" style="font-size:{k.get("size", 230)}px">{esc(k["text"])}</div>'
+                    f'<div class="cbrow bx"><div class="cbhl"></div><div class="cbsub">{esc(k.get("sub", ""))}</div><div class="cbhl"></div></div></div>')
+        tl.append(f'tl.fromTo("#{eid} .cbvig",{{opacity:0}},{{opacity:1,duration:1}},{at});')
+        tl.append(f'tl.fromTo("#{eid} .cbdate",{{opacity:0,y:-10}},{{opacity:1,y:0,duration:1.2,ease:"power2.out"}},{at});')
+        tl.append(f'tl.fromTo("#{eid} .cbm",{{opacity:0,y:24,filter:"blur(14px)"}},{{opacity:1,y:0,filter:"blur(0px)",duration:1.6,ease:"power2.out"}},{round(at + 0.3, 3)});')
+        tl.append(f'tl.fromTo("#{eid} .cbhl",{{scaleX:0}},{{scaleX:1,duration:1.0,ease:"power2.inOut"}},{round(at + 1.0, 3)});')
+        tl.append(f'tl.fromTo("#{eid} .cbsub",{{opacity:0}},{{opacity:1,duration:1.0}},{round(at + 1.2, 3)});')
+        tl.append(f'tl.to("#{eid} .bx",{{opacity:0,duration:0.8,ease:"sine.in"}},{round(at + dur - 0.8, 3)});')
+
+    for j, k in enumerate(edl.get("chu_c", [])):   # C: chữ khổng lồ nằm sau núi (lớp núi tách sẵn đè lên chữ)
+        at, dur, eid = k["at"], k.get("dur", 5), f"cc{j}"
+        ci = next(i for i, c in enumerate(clips) if c["src"] == k["clip"])
+        fg_at = round(clips[ci]["_start"] + k["t0"] - clips[ci].get("in", 0), 3)
+        body.append(f'<div class="clip ccbig" id="{eid}" data-start="{at}" data-duration="{dur}" data-track-index="2" '
+                    f'style="left:{k.get("x", 980)}px;width:{k.get("w", 880)}px;top:{k.get("y", 225)}px;font-size:{k.get("size", 232)}px"><span class="ccb">{esc(k["text"])}</span></div>')
+        body.append(f'<div class="wrap fgw"><video id="{eid}fg" class="clip media" src="{esc(k["fg"])}" playsinline muted data-start="{fg_at}" '
+                    f'data-duration="{k["fg_dur"]}" data-media-start="0" data-track-index="1"></video></div>')
+        body.append(f'<div class="clip ccs" id="{eid}s" data-start="{at}" data-duration="{dur}" data-track-index="3" '
+                    f'style="left:{k.get("sx", 1150)}px;top:{k.get("sy", 455)}px;font-size:{k.get("ssize", 150)}px">{esc(k["script"])}</div>')
+        tl.append(f'tl.fromTo("#{eid} .ccb",{{opacity:0,y:{int(H*0.16)}}},{{opacity:0.94,y:0,duration:1.8,ease:"power3.out"}},{at});')
+        tl.append(f'tl.fromTo("#{eid}s",{{clipPath:"inset(-20% 100% -40% -5%)"}},{{clipPath:"inset(-20% -5% -40% -5%)",duration:1.0,ease:"power1.inOut"}},{round(at + 1.1, 3)});')
+        tl.append(f'tl.to(["#{eid} .ccb","#{eid}s"],{{opacity:0,duration:0.6,ease:"sine.in"}},{round(at + dur - 0.6, 3)});')
+
+    lo2 = edl.get("dia_diem_didot")   # thẻ địa điểm cùng tông với tiêu đề B
+    if lo2:
+        at, dur = lo2["at"], lo2.get("dur", 5)
+        body.append(f'<div class="clip cb" id="ld" data-start="{at}" data-duration="{dur}" data-track-index="3" style="top:{lo2.get("y", 9)}%">'
+                    f'<div class="cbvig"></div><div class="ldpin">{PIN_SVG.format(w=58, h=76)}</div>'
+                    f'<div class="cbm" style="font-size:{lo2.get("size", 150)}px">{esc(lo2["name"])}</div>'
+                    f'<div class="cbrow"><div class="cbhl"></div><div class="cbsub">{esc(lo2.get("sub", ""))}</div><div class="cbhl"></div></div></div>')
+        tl.append(f'tl.fromTo("#ld .cbvig",{{opacity:0}},{{opacity:1,duration:0.6}},{at});')
+        tl.append(f'tl.fromTo("#ld .ldpin",{{y:-160,opacity:0}},{{y:0,opacity:1,duration:0.7,ease:"bounce.out"}},{at});')
+        tl.append(f'tl.fromTo("#ld .cbm",{{opacity:0,scale:0.86,filter:"blur(10px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.9,ease:"back.out(1.6)"}},{round(at + 0.45, 3)});')
+        tl.append(f'tl.fromTo("#ld .cbhl",{{scaleX:0}},{{scaleX:1,duration:0.8,ease:"power2.out"}},{round(at + 0.9, 3)});')
+        tl.append(f'tl.fromTo("#ld .cbsub",{{opacity:0}},{{opacity:1,duration:0.8}},{round(at + 1.0, 3)});')
+
     # ---- chữ phụ (câu nói/ chú thích ngắn) ----
     for j, n in enumerate(edl.get("notes", [])):
         body.append(f'<div class="clip note" id="nt{j}" data-start="{n["at"]}" data-duration="{n.get("dur", 2.5)}" data-track-index="6" style="top:{n.get("y", 72)}%">'
@@ -394,6 +455,27 @@ body{{margin:0;background:#000;font-family:"BVP",sans-serif}}
 .kc,.kw{{display:inline-block}}
 .khs{{position:relative;margin-top:.3em;font-family:"KS";color:#fff;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.65)}}
 .kw{{margin:0 .13em}}
+.ca{{position:absolute;display:flex;flex-direction:column;align-items:center}}
+.cascrim{{position:absolute;left:-10%;right:-10%;top:-25%;bottom:-35%;background:radial-gradient(ellipse at center,rgba(0,0,0,.38),rgba(0,0,0,.14) 45%,transparent 68%);pointer-events:none}}
+.casc{{position:relative;z-index:2;font-family:"SNR";color:#FFE7B8;line-height:1;margin-bottom:-.22em;white-space:nowrap;text-shadow:0 2px 4px rgba(0,0,0,.35),0 4px 22px rgba(0,0,0,.55)}}
+.cam{{position:relative;font-family:"KH";line-height:1;white-space:nowrap;letter-spacing:.2em;margin-right:-.2em;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}}
+.ac{{display:inline-block;background:linear-gradient(180deg,#fff 55%,#F3D9A4);-webkit-background-clip:text;background-clip:text;color:transparent}}
+.caln{{position:relative;height:2px;margin:.28em 0 .22em;background:linear-gradient(90deg,transparent,#F7DDA6,transparent)}}
+.casub{{position:relative;font-family:"KS";color:#fff;letter-spacing:.42em;margin-right:-.42em;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.65)}}
+@font-face{{font-family:"DDI";src:local("Didot Italic"),local("Didot-Italic")}}
+@font-face{{font-family:"DDR";src:local("Didot"),local("Didot-Regular")}}
+@font-face{{font-family:"SNR";src:local("Snell Roundhand"),local("SnellRoundhand")}}
+.cb{{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center}}
+.cbvig{{position:absolute;left:10%;right:10%;top:-30%;bottom:-40%;background:radial-gradient(ellipse at center,rgba(0,0,0,.3),transparent 62%);pointer-events:none}}
+.cbdate{{position:relative;font-family:"KS";font-size:26px;color:#fff;letter-spacing:.42em;margin-bottom:14px;text-shadow:0 2px 10px rgba(0,0,0,.6)}}
+.cbm{{position:relative;font-family:"DDI";color:#fff;line-height:1;white-space:nowrap;text-shadow:0 3px 24px rgba(0,0,0,.45)}}
+.cbrow{{position:relative;display:flex;align-items:center;gap:28px;margin-top:20px}}
+.cbhl{{width:170px;height:1.5px;background:rgba(255,255,255,.9)}}
+.cbsub{{font-family:"DDR";font-size:30px;letter-spacing:.38em;color:#fff;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.6)}}
+.ldpin{{position:relative;margin-bottom:6px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}}
+.ccbig{{position:absolute;text-align:center;white-space:nowrap;line-height:1;font-family:"KH";letter-spacing:.06em;color:#fff}}
+.ccb{{display:inline-block}}
+.ccs{{position:absolute;font-family:"SNR";color:#FFE7B8;line-height:1;white-space:nowrap;text-shadow:0 2px 4px rgba(0,0,0,.4),0 4px 24px rgba(0,0,0,.6)}}
 .note{{position:absolute;left:0;right:0;display:flex;justify-content:center}}
 .ntxt{{font-weight:700;font-size:{int(min(W,H)*0.045)}px;color:#fff;text-align:center;max-width:84%;text-shadow:0 3px 12px rgba(0,0,0,.8)}}
 </style></head><body>

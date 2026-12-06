@@ -189,6 +189,9 @@ Mẫu: `template/edl.dien-anh.json`.
 - Chữ khóa là chữ tự viết theo câu chuyện, không chép lời bài hát.
 - Bài dài thì ưu tiên dùng liền từ đầu bài tới hết điệp khúc 1 và kết ở khoảng lặng tự nhiên sau điệp khúc, khỏi cắt nối nhạc.
 
+- Chữ nghệ thuật (anh chê chữ khóa trơn là đơn điệu): `chu_b` tiêu đề kiểu bìa tạp chí (Didot nghiêng, dòng ngày quay, hai vạch mảnh), `chu_a` dòng viết tay Snell Roundhand vắt lên chữ in lớn có ánh vàng, `chu_c` chữ khổng lồ nằm sau núi (cần lớp núi tách sẵn `.webm` có kênh trong suốt, làm bằng dò sống núi từng khung), `dia_diem_didot` thẻ địa điểm cùng tông. Font phải khai @font-face local() nếu không `check` báo lỗi.
+- Anh thấy bản RnB chill + lớp ấm–xanh + hòa hình dài + kết mờ đen là "buồn". Cách sửa đã duyệt: mở bằng bản chill rồi bùng sang bản gốc sôi động cùng tông, cùng tốc độ đúng đầu điệp khúc; màu tươi không lớp ấm–xanh; sau chỗ bùng thì cắt dứt khoát theo ô nhịp; kết nhanh.
+
 ## Hàng rào
 
 - Không bịa giờ, chi phí, tên điểm trong nhãn hay caption. Chỉ dùng thông tin người dùng đưa hoặc lấy từ nguồn có thật, và hỏi khi thiếu.
