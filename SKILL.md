@@ -109,7 +109,7 @@ Không lấy nhạc từ video của người khác.
 **Cách làm bản điện ảnh sau góp ý (dùng mặc định khi người dùng xin bản điện ảnh):**
 - **Không bật `"dien_anh": true`** cho video có người. Người dùng chê 24 hình/giây bị giật, và viền đen 2.39 cắt ngang người trong cảnh gia đình. Giữ 30 hình/giây, khung 16:9 đầy đủ, không viền đen.
 - Màu giữ như bản tươi đã duyệt (`grade.sh ... tuoi`). Người dùng thấy `phimsang` vẫn hơi u tối. Chỉ được phủ thêm một lớp ấm–xanh rất nhẹ, không giảm độ sáng, không viền tối, không hạt:
-  `colorbalance=rs=-0.03:gs=0.005:bs=0.035:rh=0.035:gh=0.01:bh=-0.03,selectivecolor=greens=-0.08 0 0.04 0`. Đo YAVG/SATAVG phải không thấp hơn bản tươi.
+  `colorbalance=rs=-0.03:gs=0.005:bs=0.035:rh=0.035:gh=0.01:bh=-0.03,selectivecolor=greens=-0.08 0 0.04 0`. Đo YAVG/SATAVG phải không thấp hơn bản tươi. Cách chạy một lượt: `EXTRA="<chuỗi lọc trên>" grade.sh vao.mp4 ra.mp4 tuoi 0.75` (biến EXTRA phủ thêm sau preset; trong vòng lặp `while read` nhớ thêm `</dev/null` để ffmpeg không ăn mất dòng kế tiếp).
 - Giữ nguyên chữ đã duyệt: tiêu đề `guong`, chữ lớn và thẻ địa điểm `dong`, vị trí như bản tươi.
 - Không lót tiếng nền, không chèn khoảng lặng.
 - Chất phim còn lại là mở đầu mờ từ đen 2 giây, kết thúc mờ về đen 3 giây; điểm cắt và độ dài hòa hình theo mục "Cắt cảnh bám nhịp" như bản tươi.

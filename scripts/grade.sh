@@ -17,6 +17,8 @@ case "$P" in
   nhe)  F="eq=contrast=$(s 1 1.05):saturation=$(s 1 1.10),vibrance=intensity=$(s 0 0.15),unsharp=5:5:$(s 0 0.3)" ;;
   *) echo "preset không có: $P"; exit 1;;
 esac
+# EXTRA="<bộ lọc ffmpeg>" để phủ thêm sau preset, ví dụ lớp ấm–xanh nhẹ của bản điện ảnh sáng (xem SKILL.md).
+[ -n "$EXTRA" ] && F="$F,$EXTRA"
 if [ "$PREVIEW" = "1" ]; then
   D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$IN"); T=$(awk -v d="$D" 'BEGIN{print d/2}')
   ffmpeg -hide_banner -loglevel error -y -ss "$T" -i "$IN" -frames:v 1 -filter_complex "[0]split[a][b];[b]$F[g];[a][g]hstack,scale=1080:-2" "$OUT"
