@@ -9,6 +9,10 @@ import json, os, re, shutil, sys, html
 
 SKILL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(SKILL, "template", "fonts")
+# icon ngôi nhà có trái tim (chữ khóa); nét trắng
+ICON_NHA = ('<svg width="{w}" height="{w}" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">'
+            '<path d="M9 30 L32 11 L55 30"/><path d="M16 25 V53 H48 V25"/>'
+            '<path d="M32 47 C24 41 22 37 25 34 C27 32 30 32 32 35 C34 32 37 32 39 34 C42 37 40 41 32 47 Z" fill="#fff" stroke-width="2"/></svg>')
 SIZES = {"9:16": (1080, 1920), "4:5": (1080, 1350), "1:1": (1080, 1080), "16:9": (1920, 1080)}
 
 PIN_SVG = ('<svg viewBox="0 0 64 84" width="{w}" height="{h}"><path d="M32 2C16 2 4 14 4 30c0 21 28 51 28 51s28-30 28-51C60 14 48 2 32 2z" '
@@ -47,7 +51,7 @@ def main():
     t = 0.0
     body, tl = [], []
     for i, c in enumerate(clips):
-        if i > 0 and c.get("trans_in") == "fade":   # hoà hình: chồng lên cảnh trước
+        if i > 0 and c.get("trans_in") in ("fade", "leak"):   # hoà hình (có/không lóe sáng): chồng lên cảnh trước
             t -= c.get("fade", 0.8)
         c["_start"] = round(t, 3)
         t += c["dur"]
@@ -79,6 +83,11 @@ def main():
         elif tr == "dip":   # tối dần về đen rồi sáng lên cảnh mới (giữa hook và reveal)
             tl.append(f'tl.fromTo("#dip",{{opacity:0}},{{opacity:1,duration:0.25,ease:"power1.in"}},{s - 0.25});')
             tl.append(f'tl.to("#dip",{{opacity:0,duration:0.5,ease:"power1.out"}},{s});')
+        elif tr == "leak":  # hoà hình kèm vệt lóe sáng cam lướt qua (kiểu light leak)
+            f = c.get("fade", 0.6)
+            tl.append(f'tl.fromTo("#w{i}",{{opacity:0}},{{opacity:1,duration:{f},ease:"sine.inOut"}},{s});')
+            tl.append(f'tl.fromTo("#leak",{{opacity:0,xPercent:-25}},{{opacity:0.92,xPercent:0,duration:0.45,ease:"power2.in"}},{round(s - 0.2, 3)});')
+            tl.append(f'tl.to("#leak",{{opacity:0,xPercent:20,duration:1.0,ease:"sine.out"}},{round(s + 0.25, 3)});')
         elif tr == "flash":
             tl.append(f'tl.fromTo("#flash",{{opacity:0}},{{opacity:0.9,duration:0.06}},{s - 0.06});')
             tl.append(f'tl.to("#flash",{{opacity:0,duration:0.25}},{s});')
@@ -247,6 +256,29 @@ def main():
                     f'style="left:{m["x"]*100}%;top:{m["y"]*100}%"><span id="mks{j}">{esc(m["label"])}</span></div>')
         tl.append(f'tl.fromTo("#mks{j}",{{scale:0}},{{scale:1,duration:0.3,ease:"back.out(3)"}},{m["at"]});')
 
+    # ---- chữ khóa (kiểu video mẫu): icon nhỏ, 2–4 chữ lớn đứng hẹp gõ ra từng ký tự, dòng nhỏ hiện dần từng chữ ----
+    for j, k in enumerate(edl.get("chukhoa", [])):
+        at, dur, y = k["at"], k.get("dur", 4.5), k.get("y", 12)
+        txt = k["text"]
+        fs = int(min(k.get("size", min(W, H) * 0.115), W * 0.86 / (len(txt) * 0.5)))
+        chars = "".join(f'<span class="kc">{esc(ch) if ch != " " else "&nbsp;"}</span>' for ch in txt)
+        words = (k.get("sub") or "").split()
+        sub = "".join(f'<span class="kw">{esc(w)}</span>' for w in words)
+        fsub = int(min(fs * 0.35, W * 0.8 / (max(len(k.get("sub") or ""), 1) * 0.52)))
+        ic = f'<div class="khic kx">{ICON_NHA.format(w=int(fs * 0.8))}</div>' if k.get("icon", True) else ""
+        body.append(f'<div class="clip kh" id="kh{j}" data-start="{at}" data-duration="{dur}" data-track-index="2" style="top:{y}%">'
+                    f'<div class="khscrim kx"></div>{ic}<div class="khm kx" style="font-size:{fs}px">{chars}</div>'
+                    + (f'<div class="khs kx" style="font-size:{fsub}px">{sub}</div>' if words else "") + '</div>')
+        tl.append(f'tl.fromTo("#kh{j} .khscrim",{{opacity:0}},{{opacity:1,duration:0.6}},{at});')
+        if k.get("icon", True):
+            tl.append(f'tl.fromTo("#kh{j} .khic",{{opacity:0,y:-14,scale:0.7}},{{opacity:1,y:0,scale:1,duration:0.5,ease:"back.out(2)"}},{at});')
+        tl.append(f'tl.fromTo("#kh{j} .kc",{{opacity:0,y:{int(fs*0.22)},filter:"blur(6px)"}},{{opacity:1,y:0,filter:"blur(0px)",duration:0.35,stagger:0.04,ease:"power2.out"}},{round(at + 0.12, 3)});')
+        if words:
+            st = round(min(0.22, max(0.08, (dur - 2.2) / len(words))), 3)
+            tl.append(f'tl.fromTo("#kh{j} .kw",{{opacity:0,y:6}},{{opacity:1,y:0,duration:0.3,stagger:{st},ease:"sine.out"}},{round(at + 0.6, 3)});')
+        if k.get("fade_out", True):
+            tl.append(f'tl.to("#kh{j} .kx",{{opacity:0,duration:0.5,ease:"sine.in"}},{round(at + dur - 0.5, 3)});')
+
     # ---- chữ phụ (câu nói/ chú thích ngắn) ----
     for j, n in enumerate(edl.get("notes", [])):
         body.append(f'<div class="clip note" id="nt{j}" data-start="{n["at"]}" data-duration="{n.get("dur", 2.5)}" data-track-index="6" style="top:{n.get("y", 72)}%">'
@@ -286,7 +318,8 @@ def main():
         fb = edl["fade_to_black"]
         tl.append(f'tl.fromTo("#blk",{{opacity:0}},{{opacity:1,duration:{fb},ease:"sine.in",immediateRender:{"false" if edl.get("fade_from_black") else "true"}}},{round(total - fb, 3)});')
     body.append('<div id="blk" class="fx" style="background:#000"></div>')
-    body.append('<div id="dip" class="fx" style="background:#000"></div><div id="flash" class="fx" style="background:#fff"></div>')
+    body.append('<div id="dip" class="fx" style="background:#000"></div><div id="flash" class="fx" style="background:#fff"></div>'
+                '<div id="leak" class="fx" style="background:radial-gradient(ellipse 65% 95% at 35% 40%,rgba(255,214,150,1) 0%,rgba(255,150,60,.8) 32%,rgba(255,90,30,.35) 58%,rgba(255,60,20,0) 78%);mix-blend-mode:screen"></div>')
 
     tf = edl.get("title_font", "BVP")
     nch = max(1, len((edl.get("title") or {}).get("text", "")))
@@ -352,6 +385,15 @@ body{{margin:0;background:#000;font-family:"BVP",sans-serif}}
 .pline{{position:relative;height:2px;margin-top:.9em;background:linear-gradient(90deg,transparent,#F4EFE4 25%,#E9C98A 50%,#F4EFE4 75%,transparent)}}
 .psub{{position:relative;margin-top:.9em;font-weight:600;color:#E9DFC9;letter-spacing:.6em;margin-right:-.6em;white-space:nowrap;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6)}}
 .ppin{{position:relative;margin-bottom:.4em;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}}
+@font-face{{font-family:"KH";src:local("Avenir Next Condensed Demi Bold"),local("AvenirNextCondensed-DemiBold")}}
+@font-face{{font-family:"KS";src:local("Avenir Next Medium"),local("AvenirNext-Medium")}}
+.kh{{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center}}
+.khscrim{{position:absolute;left:22%;right:22%;top:-35%;bottom:-35%;background:radial-gradient(ellipse at center,rgba(0,0,0,.30) 0%,rgba(0,0,0,.12) 50%,transparent 72%);pointer-events:none}}
+.khic{{position:relative;margin-bottom:6px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}}
+.khm{{position:relative;font-family:"KH";color:#fff;line-height:1.08;white-space:nowrap;letter-spacing:.02em;text-shadow:0 2px 3px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.42)}}
+.kc,.kw{{display:inline-block}}
+.khs{{position:relative;margin-top:.3em;font-family:"KS";color:#fff;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.65)}}
+.kw{{margin:0 .13em}}
 .note{{position:absolute;left:0;right:0;display:flex;justify-content:center}}
 .ntxt{{font-weight:700;font-size:{int(min(W,H)*0.045)}px;color:#fff;text-align:center;max-width:84%;text-shadow:0 3px 12px rgba(0,0,0,.8)}}
 </style></head><body>

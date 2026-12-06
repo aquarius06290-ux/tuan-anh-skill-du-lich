@@ -183,6 +183,12 @@ Mẫu: `template/edl.dien-anh.json`.
 - Short viral: 28–30 giây, mỗi short một đoạn nhạc khác nhau, chữ móc ngay giây đầu (câu hỏi gợi tò mò như "CÂY CẦU NÀY Ở ĐÂU VẬY?" rồi thẻ địa điểm cuối video trả lời), cảnh cuối nối được về cảnh đầu khi phát lặp.
 - Không thêm chữ phụ kiểu "Cả nhà mình đi …" ở đầu short nếu người dùng không yêu cầu.
 
+**Chữ khóa và lóe sáng (học từ video mẫu anh gửi, dùng ở phim "Nhà Mình" 12/2026):**
+- `edl.json` → `"chukhoa": [{"text","sub","at","dur","size","y","icon"}]`: icon ngôi nhà–trái tim, 2–4 chữ lớn font Avenir Next Condensed (máy Mac có sẵn, đủ dấu tiếng Việt) gõ ra từng ký tự, dòng nhỏ hiện dần từng chữ. Mỗi chữ khóa đặt ở một đầu câu nhạc (ô nhịp); đổi chữ mà không cần cắt hình, hợp footage drone chậm.
+- `"trans_in": "leak"`: hòa hình kèm vệt sáng cam lướt qua. Chỉ dùng 1–2 lần ở chỗ đắt nhất (vào điệp khúc, cảnh kết).
+- Chữ khóa là chữ tự viết theo câu chuyện, không chép lời bài hát.
+- Bài dài thì ưu tiên dùng liền từ đầu bài tới hết điệp khúc 1 và kết ở khoảng lặng tự nhiên sau điệp khúc, khỏi cắt nối nhạc.
+
 ## Hàng rào
 
 - Không bịa giờ, chi phí, tên điểm trong nhãn hay caption. Chỉ dùng thông tin người dùng đưa hoặc lấy từ nguồn có thật, và hỏi khi thiếu.
