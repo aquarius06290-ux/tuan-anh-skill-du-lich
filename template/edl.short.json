@@ -1,0 +1,63 @@
+{
+ "name": "Short 9:16 – mẫu đã duyệt (cả nhà & flycam)",
+ "format": "9:16",
+ "fade_to_black": 1.5,
+ "clips": [
+  {
+   "src": "assets/s_a.mp4",
+   "in": 0,
+   "dur": 8.0,
+   "zoom": "none",
+   "vao": 0
+  },
+  {
+   "src": "assets/s_b.mp4",
+   "in": 0,
+   "dur": 4.5,
+   "zoom": "none",
+   "trans_in": "fade",
+   "fade": 0.8,
+   "vao": 8.0
+  },
+  {
+   "src": "assets/s_c.mp4",
+   "in": 0,
+   "dur": 25.5,
+   "zoom": "none",
+   "trans_in": "fade",
+   "fade": 0.8,
+   "vao": 11.7
+  }
+ ],
+ "music": {
+  "src": "assets/{{FILE_NHAC}}",
+  "start": 0,
+  "in": 0,
+  "volume": 1.0,
+  "fade_in": 0.05,
+  "fade_out": 0.05
+ },
+ "bigtexts": [
+  {
+   "text": "{{CAU_CHU_DE}}",
+   "accent_words": [
+    -1
+   ],
+   "at": 17.6,
+   "dur": 3.6,
+   "y": 18
+  }
+ ],
+ "location": {
+  "name": "{{TEN_DIEM}}",
+  "accent_words": [
+   -1
+  ],
+  "sub": "{{HUYEN · TINH}}",
+  "at": 27.5,
+  "dur": 8.9,
+  "y": 18,
+  "fade_out": false
+ },
+ "het": 36.4
+}

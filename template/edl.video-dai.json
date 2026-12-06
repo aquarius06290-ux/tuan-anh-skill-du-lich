@@ -1,0 +1,142 @@
+{
+ "name": "Video dài 16:9 – mẫu đã duyệt (cắt theo phách; thời lượng là ví dụ theo bài nhạc mẫu, phải tính lại theo phách bài mới)",
+ "format": "16:9",
+ "fade_from_black": 1.5,
+ "fade_to_black": 2.5,
+ "clips": [
+  {
+   "src": "assets/mau_01.mp4",
+   "in": 0,
+   "dur": 16.08,
+   "zoom": "none",
+   "vao": 0
+  },
+  {
+   "src": "assets/mau_02.mp4",
+   "in": 0,
+   "dur": 17.38,
+   "zoom": "none",
+   "trans_in": "fade",
+   "fade": 1.0,
+   "vao": 16.08
+  },
+  {
+   "src": "assets/mau_03.mp4",
+   "in": 0,
+   "dur": 17.23,
+   "zoom": "none",
+   "trans_in": "fade",
+   "fade": 1.0,
+   "vao": 32.46
+  },
+  {
+   "src": "assets/mau_04.mp4",
+   "in": 0,
+   "dur": 16.66,
+   "zoom": "none",
+   "trans_in": "fade",
+   "fade": 0.5,
+   "vao": 48.69
+  },
+  {
+   "src": "assets/mau_05.mp4",
+   "in": 0,
+   "dur": 15.11,
+   "zoom": "none",
+   "trans_in": "fade",
+   "fade": 1.0,
+   "vao": 64.85
+  },
+  {
+   "src": "assets/mau_06.mp4",
+   "in": 0,
+   "dur": 11.03,
+   "zoom": "none",
+   "trans_in": "fade",
+   "fade": 1.0,
+   "vao": 78.96
+  },
+  {
+   "src": "assets/mau_07.mp4",
+   "in": 0,
+   "dur": 8.57,
+   "zoom": "none",
+   "trans_in": "fade",
+   "fade": 0.5,
+   "vao": 88.99
+  },
+  {
+   "src": "assets/mau_08.mp4",
+   "in": 0,
+   "dur": 41.09,
+   "zoom": "none",
+   "trans_in": "fade",
+   "fade": 0.89,
+   "vao": 97.06
+  },
+  {
+   "src": "assets/mau_09.mp4",
+   "in": 0,
+   "dur": 21.94,
+   "zoom": "none",
+   "trans_in": "fade",
+   "fade": 1.0,
+   "vao": 137.26
+  }
+ ],
+ "title": {
+  "text": "{{TIEU_DE}}",
+  "style": "guong",
+  "accent_words": [
+   -1
+  ],
+  "size": 170,
+  "sub": "{{DONG_PHU_TIEU_DE}}",
+  "at": 2.0,
+  "dur": 6.0,
+  "y": 30
+ },
+ "music": {
+  "src": "assets/{{FILE_NHAC}}",
+  "start": 0,
+  "in": 0,
+  "volume": 1.0,
+  "fade_in": 0.05,
+  "fade_out": 0.05
+ },
+ "bigtexts": [
+  {
+   "text": "{{CAU_CHU_DE}}",
+   "accent_words": [
+    -1
+   ],
+   "at": 65.0,
+   "dur": 4.6,
+   "y": 20,
+   "size": 120
+  },
+  {
+   "text": "{{CAU_CHU_DE}}",
+   "accent_words": [
+    -1
+   ],
+   "at": 123.0,
+   "dur": 4.2,
+   "y": 16,
+   "size": 120
+  }
+ ],
+ "location": {
+  "name": "{{TEN_DIEM}}",
+  "accent_words": [
+   -1
+  ],
+  "sub": "{{HUYEN · TINH}}",
+  "at": 147.38,
+  "dur": 7.2,
+  "y": 8,
+  "size": 130,
+  "fade_out": false
+ },
+ "het": 158.2
+}

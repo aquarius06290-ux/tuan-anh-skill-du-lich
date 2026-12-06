@@ -1,0 +1,75 @@
+{
+ "name": "Reel mẫu (dạng A: hook nói → reveal)",
+ "format": "9:16",
+ "loop_frame": false,
+ "clips": [
+  {
+   "src": "assets/hook.mp4",
+   "in": 0,
+   "dur": 6.0,
+   "audio": true,
+   "zoom": "none"
+  },
+  {
+   "src": "assets/drone_keo_lui.mp4",
+   "in": 0,
+   "dur": 4.5,
+   "trans_in": "dip",
+   "zoom": "out"
+  },
+  {
+   "src": "assets/drone_qua_vom.mp4",
+   "in": 2,
+   "dur": 3.5
+  },
+  {
+   "src": "assets/nguoi_nho_canh_rong.mp4",
+   "in": 1,
+   "dur": 3.0
+  },
+  {
+   "src": "assets/nhin_tu_tren.mp4",
+   "in": 0,
+   "dur": 3.0,
+   "zoom": "out"
+  },
+  {
+   "src": "assets/chi_tiet.mp4",
+   "in": 0,
+   "dur": 2.5,
+   "rate": 0.5
+  },
+  {
+   "src": "assets/toan_canh_cuoi.mp4",
+   "in": 0,
+   "dur": 5.5,
+   "zoom": "out"
+  }
+ ],
+ "title": {
+  "text": "{{TIEU_DE}}",
+  "style": "guong",
+  "accent_words": [
+   -1
+  ],
+  "at": 6.2,
+  "dur": 4,
+  "y": 30
+ },
+ "pins": [
+  {
+   "text": "{{TEN_DIEM}}",
+   "at": 25,
+   "dur": 3,
+   "y": 16
+  }
+ ],
+ "music": {
+  "src": "assets/{{FILE_NHAC}}",
+  "start": 5.7,
+  "in": 0,
+  "volume": 0.8,
+  "fade_in": 0.6,
+  "fade_out": 0.8
+ }
+}

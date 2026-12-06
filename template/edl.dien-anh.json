@@ -1,0 +1,92 @@
+{
+ "name": "Short 9:16 – chế độ điện ảnh (mẫu)",
+ "format": "9:16",
+ "dien_anh": true,
+ "fade_from_black": 1.2,
+ "fade_to_black": 2.0,
+ "clips": [
+  {
+   "src": "assets/s_a.mp4",
+   "in": 0,
+   "dur": 8.0
+  },
+  {
+   "src": "assets/s_b.mp4",
+   "in": 0,
+   "dur": 4.5,
+   "trans_in": "fade",
+   "fade": 1.0
+  },
+  {
+   "src": "assets/s_c.mp4",
+   "in": 0,
+   "dur": 25.5,
+   "trans_in": "fade",
+   "fade": 1.2
+  }
+ ],
+ "music": {
+  "src": "assets/{{FILE_NHAC}}",
+  "start": 0,
+  "in": 0,
+  "volume": 1.0,
+  "fade_in": 0.05,
+  "fade_out": 0.05,
+  "lang": [
+   [
+    17.3,
+    18.5
+   ]
+  ]
+ },
+ "am_thanh": [
+  {
+   "src": "assets/am_suoi.m4a",
+   "at": 0,
+   "dur": 35.8,
+   "volume": 0.35,
+   "fade_in": 1.5,
+   "fade_out": 2.0
+  },
+  {
+   "src": "assets/am_chim.mp3",
+   "at": 0.6,
+   "dur": 3.3,
+   "volume": 0.45,
+   "fade_in": 0.3,
+   "fade_out": 0.8
+  },
+  {
+   "src": "assets/am_gio.m4a",
+   "at": 10.6,
+   "dur": 7.7,
+   "volume": 0.5,
+   "fade_in": 1.0,
+   "fade_out": 2.0
+  },
+  {
+   "src": "assets/am_vut.mp3",
+   "at": 15.9,
+   "dur": 5.5,
+   "volume": 0.3,
+   "fade_in": 0,
+   "fade_out": 0.5
+  }
+ ],
+ "bigtexts": [
+  {
+   "text": "{{CAU_CHU_DE}}",
+   "at": 18.3,
+   "dur": 4.8,
+   "y": 18
+  }
+ ],
+ "location": {
+  "name": "{{TEN_DIEM}}",
+  "sub": "{{HUYEN · TINH}}",
+  "at": 27.5,
+  "dur": 8.3,
+  "y": 33,
+  "fade_out": false
+ }
+}
