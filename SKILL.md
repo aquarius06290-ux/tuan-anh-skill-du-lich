@@ -206,3 +206,10 @@ Mẫu: `template/edl.dien-anh.json`.
 - `music-to-video`: khi muốn video ảnh, cắt hoàn toàn theo nhạc.
 - `embedded-captions`: nếu muốn thêm phụ đề cho đoạn nói.
 - `ai-video-studio`: nếu người dùng muốn chỉnh tay trên giao diện editor.
+
+**Bài học sau góp ý bản ra2 (Nhà Mình, 12/2026):**
+- Nhạc ghép 2 phiên bản (chill → sôi động) dù khớp nhịp vẫn bị người dùng thấy "sốc". Ưu tiên một bài chạy liền; muốn vui hơn thì sửa bằng màu, cắt cảnh, chữ.
+- Cảnh chêm iPhone quay đứng một chỗ lia qua lại thì các đoạn trông như nhau. Mỗi góc nhìn (bờ sông rộng, thác, cầu dài, nhà sàn) chỉ dùng **một lần** trong cả phim.
+- Cảnh drone ngược nắng: `EXTRA="curves=all='0.04/0 0.14/0.17 0.35/0.47 0.65/0.78 1/1',vibrance=intensity=0.3"` kéo sáng tiền cảnh và bớt mờ sương (YAVG ~126).
+- Chữ kể người phải đúng số người trong gia đình (hỏi nếu trong cảnh có người ngoài). Tránh câu gượng như "vẫy tay chào nhé"; dùng câu cảm xúc ("nhớ mãi / CHIỀU NAY", "bên cạnh / BỐ MẸ / ở đâu cũng là nhà").
+- Chữ hoa có dấu chồng (Ề, Ố) bị cắt mất dấu nếu `background-clip:text` với line-height 1. Đã thêm padding-top cho `.ac`. Dòng viết tay `.casc` để margin-bottom -.06em để không đè dấu. Snell Roundhand tách chữ "nơi" thành "nơ i", nên tránh "ơ" giữa từ.

@@ -457,9 +457,9 @@ body{{margin:0;background:#000;font-family:"BVP",sans-serif}}
 .kw{{margin:0 .13em}}
 .ca{{position:absolute;display:flex;flex-direction:column;align-items:center}}
 .cascrim{{position:absolute;left:-10%;right:-10%;top:-25%;bottom:-35%;background:radial-gradient(ellipse at center,rgba(0,0,0,.38),rgba(0,0,0,.14) 45%,transparent 68%);pointer-events:none}}
-.casc{{position:relative;z-index:2;font-family:"SNR";color:#FFE7B8;line-height:1;margin-bottom:-.22em;white-space:nowrap;text-shadow:0 2px 4px rgba(0,0,0,.35),0 4px 22px rgba(0,0,0,.55)}}
+.casc{{position:relative;z-index:2;font-family:"SNR";color:#FFE7B8;line-height:1;margin-bottom:-.06em;white-space:nowrap;text-shadow:0 2px 4px rgba(0,0,0,.35),0 4px 22px rgba(0,0,0,.55)}}
 .cam{{position:relative;font-family:"KH";line-height:1;white-space:nowrap;letter-spacing:.2em;margin-right:-.2em;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}}
-.ac{{display:inline-block;background:linear-gradient(180deg,#fff 55%,#F3D9A4);-webkit-background-clip:text;background-clip:text;color:transparent}}
+.ac{{display:inline-block;padding-top:.32em;margin-top:-.32em;background:linear-gradient(180deg,#fff 55%,#F3D9A4);-webkit-background-clip:text;background-clip:text;color:transparent}}
 .caln{{position:relative;height:2px;margin:.28em 0 .22em;background:linear-gradient(90deg,transparent,#F7DDA6,transparent)}}
 .casub{{position:relative;font-family:"KS";color:#fff;letter-spacing:.42em;margin-right:-.42em;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.65)}}
 @font-face{{font-family:"DDI";src:local("Didot Italic"),local("Didot-Italic")}}
