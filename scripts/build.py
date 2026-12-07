@@ -95,6 +95,31 @@ def main():
             tl.append(f'tl.fromTo("#w{i-1}",{{x:0,filter:"blur(0px)"}},{{x:-{W*0.35},filter:"blur(18px)",duration:0.18,ease:"power2.in"}},{s - 0.18});')
             tl.append(f'tl.fromTo("#w{i}",{{x:{W*0.35},filter:"blur(18px)"}},{{x:0,filter:"blur(0px)",duration:0.22,ease:"power2.out"}},{s});')
 
+    # ---- mở đầu 3 dải ngang (kiểu video mẫu): 3 cảnh ngang xếp chồng trong khung dọc, hiện lần lượt, mỗi dải một chữ ----
+    bd = edl.get("ba_dai")
+    if bd:
+        at, dur, gap = bd.get("at", 0), bd["dur"], bd.get("gap", 8)
+        n = len(bd["strips"])
+        sh = (H - gap * (n - 1)) / n
+        body.append(f'<div class="clip" id="bdbg" data-start="{at}" data-duration="{dur}" data-track-index="10" '
+                    f'style="position:absolute;inset:0;background:#000"></div>')
+        for k, s in enumerate(bd["strips"]):
+            sa = s.get("at", at + k * 1.2)
+            top = round(k * (sh + gap), 1)
+            sd = round(at + dur - sa, 3)
+            body.append(f'<div class="bd" id="bd{k}" style="top:{top}px;height:{round(sh, 1)}px">'
+                        f'<video id="bdv{k}" class="clip media" src="{esc(s["src"])}" playsinline muted data-start="{sa}" data-duration="{sd}" '
+                        f'data-media-start="{s.get("in", 0)}" data-track-index="{11 + k}" style="object-position:{s.get("focus", "50% 50%")}"></video></div>')
+            fs = int(min(bd.get("size", 150), W * 0.84 / (len(s["text"]) * 0.5)))
+            chars = "".join(f'<span class="bdc">{esc(ch) if ch != " " else "&nbsp;"}</span>' for ch in s["text"])
+            body.append(f'<div class="clip bdt" id="bdt{k}" data-start="{sa}" data-duration="{sd}" data-track-index="{14 + k}" '
+                        f'style="top:{top}px;height:{round(sh, 1)}px;font-size:{fs}px"><div class="bdscrim"></div><div class="bdm">{chars}</div></div>')
+            if s.get("hien_ngay"):
+                continue
+            tl.append(f'tl.fromTo("#bd{k}",{{clipPath:"inset(0% 100% 0% 0%)"}},{{clipPath:"inset(0% 0% 0% 0%)",duration:0.45,ease:"power3.out"}},{sa});')
+            tl.append(f'tl.fromTo("#bd{k} video",{{scale:1.12}},{{scale:1,duration:1.2,ease:"power2.out"}},{sa});')
+            tl.append(f'tl.fromTo("#bdt{k} .bdc",{{opacity:0,y:{int(fs*0.25)},filter:"blur(6px)"}},{{opacity:1,y:0,filter:"blur(0px)",duration:0.3,stagger:0.045,ease:"power2.out"}},{round(sa + 0.15, 3)});')
+
     # ---- viền đen kiểu màn ảnh rộng (mặc định 2.39:1 ở chế độ điện ảnh, khung ngang) ----
     lb = edl.get("letterbox", 2.39 if (DA and W > H) else 0)
     if lb and W / lb < H:
@@ -264,7 +289,7 @@ def main():
         chars = "".join(f'<span class="kc">{esc(ch) if ch != " " else "&nbsp;"}</span>' for ch in txt)
         words = (k.get("sub") or "").split()
         sub = "".join(f'<span class="kw">{esc(w)}</span>' for w in words)
-        fsub = int(min(fs * 0.35, W * 0.8 / (max(len(k.get("sub") or ""), 1) * 0.52)))
+        fsub = int(min(fs * k.get("sub_ti_le", 0.35), W * 0.8 / (max(len(k.get("sub") or ""), 1) * 0.52)))
         ic = f'<div class="khic kx">{ICON_NHA.format(w=int(fs * 0.8))}</div>' if k.get("icon", True) else ""
         body.append(f'<div class="clip kh" id="kh{j}" data-start="{at}" data-duration="{dur}" data-track-index="2" style="top:{y}%">'
                     f'<div class="khscrim kx"></div>{ic}<div class="khm kx" style="font-size:{fs}px">{chars}</div>'
@@ -333,7 +358,7 @@ def main():
         body.append(f'<div class="clip cb" id="ld" data-start="{at}" data-duration="{dur}" data-track-index="3" style="top:{lo2.get("y", 9)}%">'
                     f'<div class="cbvig"></div><div class="ldpin">{PIN_SVG.format(w=58, h=76)}</div>'
                     f'<div class="cbm" style="font-size:{lo2.get("size", 150)}px">{esc(lo2["name"])}</div>'
-                    f'<div class="cbrow"><div class="cbhl"></div><div class="cbsub">{esc(lo2.get("sub", ""))}</div><div class="cbhl"></div></div></div>')
+                    f'<div class="cbrow"><div class="cbhl"></div><div class="cbsub" style="font-size:{lo2.get("sub_size", 30)}px">{esc(lo2.get("sub", ""))}</div><div class="cbhl"></div></div></div>')
         tl.append(f'tl.fromTo("#ld .cbvig",{{opacity:0}},{{opacity:1,duration:0.6}},{at});')
         tl.append(f'tl.fromTo("#ld .ldpin",{{y:-160,opacity:0}},{{y:0,opacity:1,duration:0.7,ease:"bounce.out"}},{at});')
         tl.append(f'tl.fromTo("#ld .cbm",{{opacity:0,scale:0.86,filter:"blur(10px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.9,ease:"back.out(1.6)"}},{round(at + 0.45, 3)});')
@@ -401,6 +426,11 @@ def main():
 body{{margin:0;background:#000;font-family:"BVP",sans-serif}}
 #root{{position:relative;width:100%;height:100%;overflow:hidden;background:#000}}
 .wrap{{position:absolute;inset:0;overflow:hidden}}
+.bd{{position:absolute;left:0;width:100%;overflow:hidden}}
+.bdt{{position:absolute;left:0;width:100%;display:flex;align-items:center;justify-content:center}}
+.bdscrim{{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 50%,rgba(0,0,0,.32),rgba(0,0,0,0) 75%)}}
+.bdm{{position:relative;font-family:"KH";color:#fff;line-height:1.1;padding-top:.2em;white-space:nowrap;letter-spacing:.04em;text-shadow:0 2px 3px rgba(0,0,0,.35),0 6px 22px rgba(0,0,0,.5)}}
+.bdc{{display:inline-block}}
 .media{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
 .fx{{position:absolute;inset:0;opacity:0;pointer-events:none}}
 .title{{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center}}
@@ -449,11 +479,11 @@ body{{margin:0;background:#000;font-family:"BVP",sans-serif}}
 @font-face{{font-family:"KH";src:local("Avenir Next Condensed Demi Bold"),local("AvenirNextCondensed-DemiBold")}}
 @font-face{{font-family:"KS";src:local("Avenir Next Medium"),local("AvenirNext-Medium")}}
 .kh{{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center}}
-.khscrim{{position:absolute;left:22%;right:22%;top:-35%;bottom:-35%;background:radial-gradient(ellipse at center,rgba(0,0,0,.30) 0%,rgba(0,0,0,.12) 50%,transparent 72%);pointer-events:none}}
+.khscrim{{position:absolute;left:12%;right:12%;top:-35%;bottom:-35%;background:radial-gradient(ellipse at center,rgba(0,0,0,.40) 0%,rgba(0,0,0,.18) 50%,transparent 72%);pointer-events:none}}
 .khic{{position:relative;margin-bottom:6px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}}
 .khm{{position:relative;font-family:"KH";color:#fff;line-height:1.08;white-space:nowrap;letter-spacing:.02em;text-shadow:0 2px 3px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.42)}}
 .kc,.kw{{display:inline-block}}
-.khs{{position:relative;margin-top:.3em;font-family:"KS";color:#fff;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.65)}}
+.khs{{position:relative;margin-top:.3em;font-family:"KS";color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.8),0 2px 10px rgba(0,0,0,.7)}}
 .kw{{margin:0 .13em}}
 .ca{{position:absolute;display:flex;flex-direction:column;align-items:center}}
 .cascrim{{position:absolute;left:-10%;right:-10%;top:-25%;bottom:-35%;background:radial-gradient(ellipse at center,rgba(0,0,0,.38),rgba(0,0,0,.14) 45%,transparent 68%);pointer-events:none}}

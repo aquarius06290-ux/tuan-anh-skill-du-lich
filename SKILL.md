@@ -213,3 +213,11 @@ Mẫu: `template/edl.dien-anh.json`.
 - Cảnh drone ngược nắng: `EXTRA="curves=all='0.04/0 0.14/0.17 0.35/0.47 0.65/0.78 1/1',vibrance=intensity=0.3"` kéo sáng tiền cảnh và bớt mờ sương (YAVG ~126).
 - Chữ kể người phải đúng số người trong gia đình (hỏi nếu trong cảnh có người ngoài). Tránh câu gượng như "vẫy tay chào nhé"; dùng câu cảm xúc ("nhớ mãi / CHIỀU NAY", "bên cạnh / BỐ MẸ / ở đâu cũng là nhà").
 - Chữ hoa có dấu chồng (Ề, Ố) bị cắt mất dấu nếu `background-clip:text` với line-height 1. Đã thêm padding-top cho `.ac`. Dòng viết tay `.casc` để margin-bottom -.06em để không đè dấu. Snell Roundhand tách chữ "nơi" thành "nơ i", nên tránh "ơ" giữa từ.
+
+**Mở đầu 3 dải ngang cho short (`ba_dai`, làm cho "Nhà Mình" 12/2026):**
+- `edl.json` → `"ba_dai": {"at":0,"dur":<tới ô nhịp cắt sang cảnh dọc>,"size":150,"strips":[{"src","in","at","text","hien_ngay"}]}`.
+- Ba cảnh ngang (dùng thẳng asset 16:9 đã chỉnh màu của bản dài) xếp chồng trong khung dọc, mỗi dải hiện bằng một nhịp quét, kèm 1 cụm chữ của câu móc (ví dụ "NHÀ MÌNH / ĐI ĐÂU / THẾ NÀY?").
+- Dải 1 đặt `hien_ngay` để khung 0 không đen. Ảnh bìa lấy ở lúc cả 3 dải đã hiện (khoảng 3,6 giây).
+- `clips[0]` là cảnh lót bên dưới các dải, có `dur` bằng `ba_dai.dur`.
+- Sau đó mỗi 2 ô nhịp là một cảnh dọc kèm `chukhoa`. Dùng `sub_ti_le` 0.42 để dòng nhỏ đọc được trên điện thoại.
+- Chữ nằm trên nền trời trắng thì dời `y` xuống vùng núi hoặc cây.
